@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.log
+.DS_Store
+presentation_slides.md
+presentation_script.md
+QUICKSTART.md
+research_report.md

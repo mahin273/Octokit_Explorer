@@ -1,0 +1,313 @@
+{
+    "info": {
+        "name": "Octokit Explorer API",
+        "description": "Collection of endpoints to explore GitHub Octokit functionality",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3002",
+            "type": "string"
+        },
+        {
+            "key": "owner",
+            "value": "mahin273",
+            "type": "string"
+        },
+        {
+            "key": "repo",
+            "value": "FireBase_Studio_Clone",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "General",
+            "item": [
+                {
+                    "name": "Health Check",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/health",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "health"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "List All Endpoints",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/endpoints",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "endpoints"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Rate Limit",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/rate-limit",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "rate-limit"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+                {
+                    "name": "Get Authenticated User",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/user",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "user"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get User by Username",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/users/{{owner}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "users",
+                                "{{owner}}"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Repositories",
+            "item": [
+                {
+                    "name": "List My Repositories",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/repos?per_page=10&page=1&sort=updated&type=all",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "repos"
+                            ],
+                            "query": [
+                                {
+                                    "key": "per_page",
+                                    "value": "10"
+                                },
+                                {
+                                    "key": "page",
+                                    "value": "1"
+                                },
+                                {
+                                    "key": "sort",
+                                    "value": "updated"
+                                },
+                                {
+                                    "key": "type",
+                                    "value": "all"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Repository",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/repos/{{owner}}/{{repo}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "repos",
+                                "{{owner}}",
+                                "{{repo}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Repository Contents (Root)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/repos/{{owner}}/{{repo}}/contents/",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "repos",
+                                "{{owner}}",
+                                "{{repo}}",
+                                "contents",
+                                ""
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get Repository Contents (README with decode)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/repos/{{owner}}/{{repo}}/contents/README.md?decode=true",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "repos",
+                                "{{owner}}",
+                                "{{repo}}",
+                                "contents",
+                                "README.md"
+                            ],
+                            "query": [
+                                {
+                                    "key": "decode",
+                                    "value": "true"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Files (Metadata Only)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/repos/{{owner}}/{{repo}}/files/all?limit=10",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "repos",
+                                "{{owner}}",
+                                "{{repo}}",
+                                "files",
+                                "all"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Files WITH Content (10 files)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/repos/{{owner}}/{{repo}}/files/all?withContent=true&limit=10",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "repos",
+                                "{{owner}}",
+                                "{{repo}}",
+                                "files",
+                                "all"
+                            ],
+                            "query": [
+                                {
+                                    "key": "withContent",
+                                    "value": "true"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "10"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Files WITH Content (All files - SLOW)",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/api/repos/{{owner}}/{{repo}}/files/all?withContent=true",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "api",
+                                "repos",
+                                "{{owner}}",
+                                "{{repo}}",
+                                "files",
+                                "all"
+                            ],
+                            "query": [
+                                {
+                                    "key": "withContent",
+                                    "value": "true"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}
